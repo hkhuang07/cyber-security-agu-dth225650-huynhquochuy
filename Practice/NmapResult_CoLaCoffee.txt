@@ -1,0 +1,142 @@
+C:\WINDOWS\system32>nmap -sn 192.168.1.0/24
+Starting Nmap 7.98 ( https://nmap.org ) at 2025-09-18 19:15 +0700
+Nmap scan report for 192.168.1.1
+Host is up (0.0070s latency).
+MAC Address: 00:1D:AA:15:9D:B0 (DrayTek)
+
+Nmap scan report for 192.168.1.10
+Host is up (0.0050s latency).
+MAC Address: B4:36:E3:B9:44:09 (Kbvision Group)
+
+Nmap scan report for 192.168.1.11
+Host is up (0.0090s latency).
+MAC Address: 54:AF:97:93:9A:29 (TP-Link Limited)
+
+Nmap scan report for 192.168.1.12
+Host is up (0.0060s latency).
+MAC Address: 00:30:66:69:64:A6 (RFM)
+
+Nmap scan report for 192.168.1.14
+Host is up (0.0030s latency).
+MAC Address: FC:EC:DA:E8:66:9E (Ubiquiti)
+
+Nmap scan report for 192.168.1.16
+Host is up (0.0020s latency).
+MAC Address: 10:39:4E:90:A0:D7 (Hisense broadband multimedia technology)
+
+Nmap scan report for 192.168.1.17
+Host is up (0.0040s latency).
+MAC Address: D0:C8:57:4A:79:9D (Imin Technology Pte)
+
+Nmap scan report for 192.168.1.21
+Host is up (0.16s latency).
+MAC Address: 32:64:CA:A3:48:E0 (Unknown)
+
+Nmap scan report for 192.168.1.23
+Host is up (0.0050s latency).
+MAC Address: 1C:1A:1B:C5:5E:F0 (Shanghai Sunmi Technology)
+
+Nmap scan report for 192.168.1.24
+Host is up (0.0040s latency).
+MAC Address: 1C:1A:1B:69:45:01 (Shanghai Sunmi Technology)
+
+Nmap scan report for 192.168.1.29
+Host is up (0.0030s latency).
+MAC Address: FC:57:03:91:14:CF (Hisense broadband multimedia technology)
+
+Nmap scan report for 192.168.1.36
+Host is up (0.24s latency).
+MAC Address: 96:08:F9:4B:23:C7 (Unknown)
+
+Nmap scan report for 192.168.1.41
+Host is up (0.22s latency).
+MAC Address: 2E:AD:8C:97:15:8D (Unknown)
+
+Nmap scan report for 192.168.1.56
+Host is up (0.024s latency).
+MAC Address: 16:CB:5C:5B:D7:09 (Unknown)
+
+Nmap scan report for 192.168.1.60
+Host is up (0.020s latency).
+MAC Address: 00:0C:29:54:48:96 (VMware)
+
+Nmap scan report for 192.168.1.61
+Host is up (0.062s latency).
+MAC Address: 6E:21:AF:1C:E5:A9 (Unknown)
+
+Nmap scan report for 192.168.1.67
+Host is up (0.25s latency).
+MAC Address: 76:81:D3:83:77:2E (Unknown)
+
+Nmap scan report for 192.168.1.76
+Host is up (0.28s latency).
+MAC Address: DC:55:83:76:8B:2F (Guangdong Oppo Mobile Telecommunications)
+
+Nmap scan report for 192.168.1.83
+Host is up (0.13s latency).
+MAC Address: 46:B6:11:11:D0:E1 (Unknown)
+
+Nmap scan report for 192.168.1.84
+Host is up (0.0060s latency).
+MAC Address: 72:55:60:6F:B1:37 (Unknown)
+
+Nmap scan report for 192.168.1.93
+Host is up (0.0060s latency).
+MAC Address: 82:55:A9:4F:6C:C7 (Unknown)
+
+Nmap scan report for 192.168.1.98
+Host is up (0.15s latency).
+MAC Address: 22:62:24:A1:B4:20 (Unknown)
+
+Nmap scan report for 192.168.1.250
+Host is up (0.022s latency).
+MAC Address: 6C:C1:47:2D:0C:43 (Xiamen Hanin Electronic Technology)
+
+Nmap scan report for 192.168.1.13
+Host is up.
+Nmap done: 256 IP addresses (24 hosts up) scanned in 7.75 seconds
+===========================================================================================================================================================================================================================================
+
+C:\WINDOWS\system32>nmap -O 192.168.1.10
+Starting Nmap 7.98 ( https://nmap.org ) at 2025-09-18 19:04 +0700
+Nmap scan report for 192.168.1.10
+Host is up (0.013s latency).
+Not shown: 997 closed tcp ports (reset)
+PORT     STATE SERVICE
+80/tcp   open  http
+554/tcp  open  rtsp
+8888/tcp open  sun-answerbook
+MAC Address: B4:36:E3:B9:44:09 (Kbvision Group)
+Device type: general purpose
+Running: Linux 2.6.X|3.X
+OS CPE: cpe:/o:linux:linux_kernel:2.6 cpe:/o:linux:linux_kernel:3
+OS details: Linux 2.6.32 - 3.10
+Network Distance: 1 hop
+
+OS detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 4.64 seconds
+
+===========================================================================================================================================================================================================================================
+
+C:\WINDOWS\system32>nmap -p- 192.168.1.10
+Starting Nmap 7.98 ( https://nmap.org ) at 2025-09-18 19:11 +0700
+Stats: 0:00:37 elapsed; 0 hosts completed (1 up), 1 undergoing SYN Stealth Scan
+SYN Stealth Scan Timing: About 39.49% done; ETC: 19:12 (0:00:54 remaining)
+Packet Tracing disabled.
+Nmap scan report for 192.168.1.10
+Host is up (0.0066s latency).
+Not shown: 65532 closed tcp ports (reset)
+PORT     STATE SERVICE
+80/tcp   open  http
+554/tcp  open  rtsp
+8888/tcp open  sun-answerbook
+MAC Address: B4:36:E3:B9:44:09 (Kbvision Group)
+
+Nmap done: 1 IP address (1 host up) scanned in 76.32 seconds
+===========================================================================================================================================================================================================================================
+
+===========================================================================================================================================================================================================================================
+
+===========================================================================================================================================================================================================================================
+
+===========================================================================================================================================================================================================================================

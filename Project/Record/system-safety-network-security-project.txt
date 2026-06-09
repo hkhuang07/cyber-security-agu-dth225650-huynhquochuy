@@ -1,0 +1,153 @@
+Xây dựng đồ án cho môn System Safety Cyber Security với chủ đề Các kỹ thuật tấn công Web Server  (Hacking web server)
+- Đồ án yêu cầu: 
+    + 1 file document.docx trình bày nội dung tài liệu cho đề tài này
+    + các máy ảo để demo và trình bày các kỹ thuật tấn công web server
+- Yêu cầu cho gemini:
+	+ Hãy cho biết đoạn nội dung được cho bên dưới nằm trong phần:
+	1.2.	Các khái niệm cơ bản, các giai đoạn của một cuộc tấn công, phân loại hacker	2
+1.2.1.	Các khái niệm cơ bản và liên quan đến web server	2
+1.2.2.	Các giai đoạn của một cuộc tấn công	3
+1.2.3.	Phân loại hacker:	4
+1.3.	Vai trò của an toàn hệ thống	4
+	+ Nội dung này có bám sát đề tài chính của đồ án Các Kỹ thuật tấn công web server chưa
+	+ Nội dung có bị lan man đi xa đề tài không?
+	+ Nội dung cần cập nhật lại những gì
+	+ Nội dung nếu dư và thừa cần xóa bớt những gì 
+	+ Cần làm gì bổ sung gì để nội dung đồ án thêm chuyên nghiệp chính xác và bám sát chủ đề
+    
+* Thông tin mục lục file document.docx Nội dung tài liệu
+MỤC LỤC
+1.	TỔNG QUAN VỀ AN TOÀN HỆ THỐNG	2
+1.1.	Giới thiệu	2
+1.2.	Các khái niệm cơ bản, các giai đoạn của một cuộc tấn công, phân loại hacker	2
+1.2.1.	Các khái niệm cơ bản và liên quan đến web server	2
+1.2.2.	Các giai đoạn của một cuộc tấn công	3
+1.2.3.	Phân loại hacker:	4
+1.3.	Vai trò của an toàn hệ thống	4
+2.	CÁC KỸ THUẬT TẤN CÔNG WEB SERVER	5
+2.1.	SQL Injection:	6
+2.1.1.	Giới thiệu về SQL Injection	6
+2.1.2.	Các loại Lỗi thường gặp dẫn đến SQL Injection	6
+2.1.3.	Các dangj tấn công SQL Injection thông dụng.	8
+2.2.	Cross-Site Scripting (XSS)	9
+2.3.	Directory Traversal (Path Traversal)	9
+2.4.	File Upload Vulnerability	9
+2.5.	Denial of Service (DoS/ DDoS)	9
+2.6.	Tấn công Brute-Force và Dictionary Attack	9
+3.	THỰC HÀNH DEMO	9
+3.1.	Mô tả	9
+3.2.	Các công cụ sử dụng	9
+3.3.	Hướng dẫn từng bước	9
+4.	BIỆN PHÁP PHÒNG CHỐNG VÀ BẢO VỆ	9
+4.1.	Phòng Chống Sql Injection Và Xss	9
+4.1.1.	Prepared Statement	9
+4.1.2.	Input Sanitation	9
+4.2.	Bảo mật file upload	9
+4.3.	Các biện pháp khác	9
+4.3.1.	Firewall	9
+4.3.2.	IDS/IPS	9
+5.	REFERENCES	9
+
+
+
+* Thông tin mục lục reference file giáo trình CEHv9
+- CEHv9_Finish 01 - Ethical Hacking.pdf
+- Finish 02 - FootPrinting__Reconnaissance.pdf
+- Finish 03 - Scanning.pdf
+- Finish 04 - Enumeration.pdf
+- Finish 05 - System Hacking.pdf
+- Finish 06 - Trojan Và Backdoor.pdf
+- Finish 07 - Virus Va Worm.pdf
+- Finish 08 - Sniffer.pdf
+- Finish 09 - Social Engineering.pdf
+- Finish 10 - DoS.pdf
+- Finish 11 - Session Hijacking.pdf
+- Finish 12 - Hacking web server.pdf
+- Finish 13 - Hacking Web Application.pdf
+- Finish 14 - SQL Injection Attack.pdf
+- Finish 15 - Wireless Hacking.pdf
+- Finish 16 - IDS Firewall Honeypot.pdf
+- Finish 17 - Buffer Overflow.pdf
+- Finish 18 - Cryptography.pdf
+- Finish 19 - Penetration Testing.pdf
+
+
+
+1.2.	Các khái niệm cơ bản, các giai đoạn của một cuộc tấn công, phân loại hacker
+Để hiểu về các kỹ thuật tấn công, trước tiên cần nắm vững các thuật ngữ nền tảng trong lĩnh vực an toàn thông tin và các giai đoạn của một cuộc tấn công điển hình. 
+1.2.1.	Các khái niệm cơ bản và liên quan đến web server
+1.2.1.1.	Các khái niệm về an toàn hệ thông và an ninh mạng
+o	Threat: là các mối đe dọa đối với sự an toàn của thông tin bao gồm hacker, virus, sự cố máy tính như hư hỏng phần cứng, lỗi phần mềm cho đến những nguyên nhân do thiên tai, hỏa hoạn cũng là các threat. [1]
+o	Vulnerability: là những điểm yếu về bảo mật của hệ thống như thiếu các bản vá lỗi bảo mật, sử dụng chính sách mật khẩu yếu … đều là các điểm nhạy cảm có khả năng bị các threat khai thác gây mất an toàn thông tin. [1]
+o	Exploit: là quá trình khai thác các điểm yếu bảo mật để đánh cắp thông tin, tiến trình này có thể được thực hiện bởi những tác nhân bên trong hay bên ngoài hệ thống[1]. 
+o	Remote exploit: là quá trình khai thác các lổ hỗng bảo mật từ xa ở trên máy tính khác hay từ internet.[1]
+o	Local exploit: là quá trình khai thác những điểm yếu bảo mật ngay trên hệ thống để tiến hành leo thang nâng quyền hạn của một tài khoản, hay bẻ khóa mật khẩu của ứng dụng.[1]
+o	Target of evaluation: là những mục tiêu có khả năng chứa các lổ hỗng bảo mật có thể bị tấn công. Các mục tiêu nay có thể là một máy chủ, máy trạm,những ứng dụng hay các trang web.[1]
+o	Attack: là thuật ngữ chỉ tiến trình tấn công vào mục tiêu.[1]
+Phân loại theo vị trí: Tấn công có thể xuất phát từ bên trong (inside) bởi các nhân viên hoặc những người có liên quan đến tổ chức, hoặc từ bên ngoài (outside) bởi các hacker ngoại vi. Cả hai đều mang tính rủi ro cao.
+1.2.1.2.	Một số khái niệm liên quan đến webserver
+o	Webserver: là một máy tính có kết nối internet được cài các chương trình đặc biệt nhằm nhiệm vụ xử lý các yêu cầu từ phía người dùng và phản hồi các yêu cầu đó. Máy chủ web có thể xử lý dữ liệu và cung cấp thông tin đến máy khách thông qua các máy tính cá nhân trên môi trường Internet qua giao thức HTTP, giao thức được thiết kế để gửi các tệp tin đến trình duyệt Web, và các giao thức khác.[2]
+Web Server: là máy chủ web, một phần mềm hoặc máy tính được thiết kế để lưu trữ, xử lý và phục vụ các tệp tin và trang web cho các yêu cầu từ các máy tính khác qua mạng. Nó hoạt động như một cầu nối giữa máy chủ và máy khách, cho phép truy cập vào các trang web và các tệp tin thông qua giao thức truyền tải siêu văn bản (HTTP) hoặc các giao thức khác.[3]
+o	Request: có thể hiểu là thông tin gửi từ client (máy khách) lên server (máy chủ). Khi sử dụng trình duyệt truy cập một địa chỉ nào đó. Ví dụ khi truy cập địa chỉ google.com thì ngay lập tức trình duyệt sẽ dựa vào tên miền để gửi yêu cầu truy cập đến địa chỉ IP mà tên miền này đang trỏ tới, lúc này phía máy chủ sẽ phân tích yêu cầu và sẽ gửi luồng xử lý tới vị trí lưu trữ của mã nguồn PHP (hoặc mã nguồn bất kì) và nhiệm vụ của các mã nguồn là tiếp nhận yêu cầu, phân tích yêu cầu đó và trả kết quả lại cho máy khách là các trang web mà máy chủ Google tìm kiếm được.[2]
+o	Response : là những dữ liệu mà máy chủ web trả về cho máy khách. Có thể là một chuỗi HTML hoặc các dữ liệu đa phương tiện như ảnh, video… Trình duyệt web của máy khách sẽ có nhiệm vụ xử lý và hiển thị các nội dung này thành giao diện trực quan cho người sử dụng.[2]
+o	Database: là nơi lưu trữ các nội dung của một website, trên cơ sở dữ liệu có thể lưu thông tin về các tài khoản, mật khẩu, email … của người dùng. Hoặc thậm chí là các thông tin cực kỳ quan trọng như thông tin về thẻ thanh toán và hồ sơ y tế. Vậy nên đây là một mục tiêu phổ biến của Hacker.[2]
+o	Lỗ hổng bảo mật: là những điểm yếu nằm trong thiết kế và cấu hình của hệ thống, lỗi của lập trình viên hoặc sơ suất trong quá trình vận hành. Cách thức hoạt động cơ bản của việc khai thác lỗ hổng bảo mật Web cơ bản: Hacker sử dụng các công cụ dò quét để phát hiện một loạt các website có cấu hình bảo mật kém hoặc website trên các nền tảng khác nhau như “WordPress” hay “Joomla” có các lỗ hổng đã được công bố nhưng chưa được xử lý. Từ đó Hacker sẽ lợi dụng để tấn công, cài đặt các mã độc và phá hoại các website nhằm trục lợi.[2]
+1.2.1.3.	Thuật ngữ liên quan đến Giao thức và Phiên làm việc
+Các cuộc tấn công không chỉ nhắm vào chính máy chủ mà còn vào cách giao tiếp giữa máy chủ và người dùng.
+o	Session Hijacking (Chiếm đoạt phiên làm việc): Sau khi người dùng đăng nhập, web server sẽ tạo ra một phiên làm việc (session) và gán một mã định danh duy nhất (session ID). Kẻ tấn công sẽ đánh cắp mã này và giả mạo người dùng để truy cập vào tài khoản mà không cần mật khẩu.
+o	Man-in-the-Middle (MITM): Kẻ tấn công chèn vào giữa hai thiết bị đang giao tiếp (ví dụ: trình duyệt và web server) để nghe lén, đọc, và thậm chí sửa đổi dữ liệu.
+o	DNS Spoofing/Cache Poisoning: Kẻ tấn công làm sai lệch thông tin trong bộ nhớ đệm DNS của máy tính hoặc server, điều hướng người dùng truy cập một website giả mạo do chúng kiểm soát thay vì website thật.
+1.2.1.4.	Thuật ngữ liên quan đến mã độc và công cụ tấn công
+o	Web Shell: Một chương trình độc hại được tải lên web server thông qua lỗ hổng tải tệp (File Upload Vulnerability). Web Shell cho phép kẻ tấn công thực thi các lệnh từ xa trên server thông qua giao diện web, biến server thành một công cụ để tấn công các hệ thống khác.
+o	Botnet: Mạng lưới các máy tính bị nhiễm phần mềm độc hại (bot), được kiểm soát từ xa bởi kẻ tấn công. Botnet thường được sử dụng để thực hiện các cuộc tấn công DDoS với quy mô lớn, làm quá tải máy chủ bằng cách gửi hàng triệu yêu cầu cùng lúc.
+o	Zero-Day Exploit: Một lỗ hổng bảo mật chưa được công khai hoặc chưa được nhà sản xuất phần mềm vá lỗi. Đây là một dạng lỗ hổng cực kỳ nguy hiểm vì các biện pháp phòng chống thông thường không thể phát hiện và ngăn chặn được.
+1.2.1.5.	Phân loại lỗ hổng và cách tấn công Web Server
+Những cuộc tấn công web server thường không chỉ dựa vào một lỗi duy nhất mà có thể là sự kết hợp của nhiều lỗ hổng khác nhau. Hiểu rõ các loại lỗ hổng và phương pháp tấn công sẽ giúp bạn có cái nhìn toàn diện hơn.
+o	SQL injection: Cho phép kẻ tấn công lợi dụng lỗ hổng của việc kiểm tra dữ liệu đầu vào và các thông báo lỗi do hệ quản trị cơ sở dữ liệu trả về để inject (tiêm vào) và thực thi các câu lệnh SQL bất hợp pháp. SQL Injection cho phép xóa, chèn, cập nhật, v.v. trên cơ sở dữ liệu của website.[2]
+ 
+o	XML External Entity Processing: XML là một ngôn ngữ đánh dấu mở rộng, được ứng dụng rất rộng rãi. Nó sử dụng để trao đổi dữ liệu giữa các ứng dụng. Hiện nay có rất nhiều loại tài liệu sử dụng định dạng XML như rtf, pdf, tệp hình ảnh (svg) hay các file cấu hình.
+ 
+o	Kỹ thuật tấn công này dựa vào việc cho phép khai báo External Entity (đối tượng mở rộng) trong phần DTD của dữ liệu XML, attacker có thể khai báo một entity để đọc nội dung của file bất kỳ trong hệ thống nếu trình phân tích XML (parser) được cấu hình không tốt.
+Để tránh bị khai thác lỗ hổng này thì cần cấu hình trình phân tích XML (parser), không cho phép sử dụng khai báo External Entity (đối tượng mở rộng) trong phần định kiểu tài liệu DTD.[2]
+o	Cross Site Scripting (XSS): Cho phép Hacker chèn những đoạn script độc hại (thường là Javascript hoặc HTML) vào website và thực thi trong trình duyệt của người dùng.
+ 
+Kẻ tấn công có thể dùng XSS để gửi những đoạn script độc hại tới một người dùng bất kỳ để lấy cookie, keylogging hoặc tiến hành lừa đảo.
+Ngoài ra trong một số trường hợp đặc biệt, lỗ hổng XSS còn có thể xảy ra ở phía máy chủ web. Điều này thường gây ra hậu quả nghiêm trọng. Kẻ tấn công có thể đọc được các file nhạy cảm trên máy chủ.[2]
+
+o	Lỗi cấu hình (Misconfiguration): Đây không phải là lỗi trong mã nguồn hay hệ điều hành, mà là sai sót trong quá trình thiết lập và quản trị. Kẻ tấn công khai thác những điểm yếu này để chiếm quyền kiểm soát.
+	Directory Listing (Liệt kê thư mục): Khi web server được cấu hình cho phép hiển thị nội dung của một thư mục, kẻ tấn công có thể dễ dàng xem danh sách tệp, bao gồm cả những tệp nhạy cảm như tệp sao lưu hay tệp cấu hình chứa thông tin đăng nhập.
+	Default Credentials (Thông tin đăng nhập mặc định): Nhiều dịch vụ web vẫn giữ lại tên người dùng và mật khẩu mặc định sau khi cài đặt. Kẻ tấn công có thể sử dụng những thông tin này để truy cập trái phép.
+	Unnecessary Services (Các dịch vụ không cần thiết): Việc bật các dịch vụ không cần thiết như FTP, WebDAV, hay các cổng quản trị từ xa có thể tạo ra các "cửa sau" để kẻ tấn công xâm nhập.
+o	Tấn công khai thác lỗ hổng Web Server (Web Server Exploitation )
+	HTTP Verb Tampering: Kẻ tấn công thay đổi các động từ HTTP (như GET, POST) sang các động từ khác (như HEAD, TRACE) để vượt qua các lớp bảo vệ và truy cập các tài nguyên nhạy cảm.
+	URL Manipulation: Kẻ tấn công thay đổi các tham số trong URL để truy cập các tệp hoặc thư mục bị cấm. Đây là một biến thể của Directory Traversal. Ví dụ, thay đổi id=123 thành id=124 để xem thông tin của một người dùng khác.
+	Buffer Overflow: Một lỗi lập trình xảy ra khi một chương trình cố gắng ghi dữ liệu vượt quá giới hạn của bộ nhớ đệm (buffer). Kẻ tấn công có thể lợi dụng lỗi này để chèn và thực thi mã độc trên máy chủ. Mặc dù lỗi này phổ biến hơn ở các ứng dụng cấp thấp, nó vẫn có thể xảy ra trong các ứng dụng web và web server.
+1.2.2.	Các giai đoạn của một cuộc tấn công
+Một cuộc tấn công mạng thường diễn ra qua năm giai đoạn tuần tự:
+o	Bước 1: Reconnaissance (Thu thập thông tin): Giai đoạn đầu tiên, kẻ tấn công thu thập thông tin về mục tiêu.
+	Passive Reconnaissance: Thu thập thông tin một cách bị động mà không tương tác trực tiếp với mục tiêu, ví dụ như tìm kiếm trên Google, cơ sở dữ liệu Whois, hoặc nghe lén.
+	Active Reconnaissance: Tương tác trực tiếp với mục tiêu để thu thập thông tin phản hồi, ví dụ như quét mạng để xác định các máy chủ đang hoạt động.
+o	Bước 2: Scanning (Dò quét): Kẻ tấn công sử dụng các công cụ như Nmap, Nessus để quét lỗ hổng, quét địa chỉ IP và các cổng mở.
+o	Bước 3: Gaining Access (Thâm nhập): Sau khi phát hiện lỗ hổng, hacker sẽ khai thác để xâm nhập vào hệ thống. Họ có thể đánh cắp mật khẩu, phá hủy dữ liệu hoặc nâng quyền để truy cập các thông tin bí mật.
+o	Bước 3: Maintaining Access (Duy trì quyền truy cập): Sau khi đã thâm nhập thành công, hacker sẽ cài đặt các chương trình gián điệp như trojan hay backdoor để duy trì quyền kiểm soát, nghe lén thông tin hoặc quay lại vào những lần sau.
+o	Bước 4: Covering Track (Xóa dấu vết): Giai đoạn cuối cùng, kẻ tấn công xóa các bằng chứng để tránh bị phát hiện, chẳng hạn như xóa các tệp nhật ký (log files) hoặc các chương trình đã cài đặt.
+1.2.3.	Phân loại hacker: 
+o	Black Hat (Mũ đen): Nhóm hacker có mục đích xấu, sử dụng kỹ năng để xâm nhập bất hợp pháp, phá hoại hoặc đánh cắp dữ liệu.
+o	White Hat (Mũ trắng): Certified Ethical Hacker, có nghĩa là hacker thiện chí được chứng nhận. Các chuyên gia bảo mật sử dụng kỹ năng của mình cho mục đích phòng chống và bảo vệ, chỉ thực hiện tấn công khi có sự cho phép.
+o	Gray Hat (Mũ xám): Hoạt động ở ranh giới giữa hai nhóm trên, có thể tìm kiếm lỗ hổng mà không được phép nhưng sau đó lại thông báo cho chủ sở hữu hệ thống.
+o	Script Kiddie: Hầu hết những kẻ tấn công là nhóm này. Họ sử dụng các công cụ và đoạn mã có sẵn để khai thác lỗ hổng mà không có kiến thức sâu về kỹ thuật.
+o	Hacktivist: Nhóm tấn công vì mục tiêu xã hội hoặc chính trị, ví dụ như thay đổi nội dung trang web để gửi thông điệp.
+1.3.	Vai trò của an toàn hệ thống
+An toàn thông tin được xây dựng trên bốn yếu tố cốt lõi: Tính bí mật (Confidentiality), Tính toàn vẹn (Integrity), Tính sẵn sàng (Availability), và Tính xác thực (Authenticity). Vai trò của an toàn hệ thống là bảo vệ những yếu tố này khỏi sự phá hoại của kẻ tấn công.
+-	Tính bí mật: Bảo vệ thông tin khỏi sự truy cập trái phép. Kẻ tấn công làm mất tính bí mật khi nghe lén dữ liệu trên đường truyền để trộm mật khẩu, thông tin cá nhân hoặc các tài liệu mật. 
+Mục tiêu của việc triển khai các giải pháp bảo mật, áp dụng chính sách an ninh là để bảo vệ bốn đặc tính cơ bản trên. Ngược lại, điều mà các kẻ tấn công nhắm tới là phá vỡ các yêu tố cơ bản này của thông tin. Khi một hacker tấn công theo hình thức nghe lén dữ liệu trên đường truyển để trộm mật khẩu của hộp thư điện tử hay tài khoản ftp thì lúc này họ đang phá vỡ tính riêng tư, bí mật của dữ liệu. Đặc tính này được gọi là Confidentiality.[1]
+-	Tính toàn vẹn: Đảm bảo dữ liệu không bị sửa đổi hay thay đổi trái phép. Một cuộc tấn công thành công có thể thay đổi nội dung cơ sở dữ liệu hoặc trang web, phá hoại tính toàn vẹn của thông tin.
+Trong trường hợp dữ liệu truyền sau khi bị chặn bắt sẽ được thay đổi và gởi về cho các máy tính client hay server như giả mạo chứng chỉ điện tử (fake certificate) thì hacker đang tác động vào tính toàn vẹn hay Integrity của thông tin. Hoặc hình thức tấn công Bitflipping còn được gọi là integrity attack, chuyên chặn các dữ liệu truyền hay thông tin trên máy tính và thay đổi nội dung làm cho quản trị viên không thể xác nhận được dữ liệu đúng như mục tiêu của người gởi. Một ví dụ của tấn công Bit-flipping là đánh vào cơ chế mã hóa cipher (mã hóa theo dòng) làm thay đổi ciphertext mặc dù hacker không hề hay biết plaintext là gì (plaintext là dữ liệu gốc, dữ liệu này sau khi được áp dụng một thuật toán mã hóa sẽ cho ra ciphertext, các khái niệm này sẽ được trình bày trong Module 18 (Cryptography). Với dạng tấn công này hacker có thể thay đổi nội dung thông điệp từ “Tôi nợ anh 10.000.000 VND “ thành “Tôi nợ anh 1.000.000 VND” . [1]
+-	Tính sẵn sàng: Đảm bảo các dịch vụ và hệ thống luôn hoạt động bình thường, sẵn sàng phục vụ người dùng. Các cuộc tấn công từ chối dịch vụ (DoS/DDoS) là ví dụ điển hình nhằm làm quá tải hệ thống, khiến người dùng hợp lệ không thể truy cập dịch vụ.
+Vậy khi nào các hacker sẽ làm mất tính sẳn sàng hay Availability của dữ liệu và dịch vụ ? Ví dụ một trang web cung cấp thông tin hay dịch vụ cho người dùng bị tấn công từ chối dịch vụ bằng cách gởi một số lượng rất lớn những yêu cầu kết nối, làm cho hệ thống không thể đáp ứng các yêu cầu truy cập khác thì tính sẳn sàng hay khả dụng của trang
+web đã bị vô hiệu .[1]
+
+-	Tính xác thực: Đảm bảo danh tính của người dùng hoặc hệ thống là chính xác và không bị giả mạo. Các cuộc tấn công như chiếm phiên làm việc (session hijacking) hay giả mạo địa chỉ MAC (MAC address spoofing) trực tiếp nhắm vào cơ chế xác thực.
+
+Còn trong trường hợp hacker đánh cướp session (trình bày trong Module 11 Session Hijacking) để chiếm phiên làm việc đã qua xác thực của người dùng thi họ đang tấn công và cơ chế xác thực của hệ thống, đây chính là cơ chế Authenticity. Một tình huống thông dụng khác tấn công vào cơ chế xác thực là giả mạo địa chỉ MAC của thiết bị mạng còn được gọi là MAC address spoofing, dạng tấn công này sẽ vượt qua cơ chế kiểm soát của các router hay hệ thống kiểm soát truy cập trên mạng không dây dựa trên địa chỉ vật lý thông qua phương pháp giả mạo địa chỉ MAC của một máy tính hợp lệ. [1]
+Việc bảo vệ web server và các hệ thống liên quan không chỉ là nhiệm vụ kỹ thuật mà còn là chiến lược kinh doanh quan trọng để duy trì hoạt động, bảo vệ tài sản số và xây dựng niềm tin vững chắc với người dùng.

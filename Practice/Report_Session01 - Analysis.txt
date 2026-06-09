@@ -1,0 +1,90 @@
+PHÂN TÍCH CÁC CÂU LỆNH VÀ MỞ RỘNG KIẾN THỨC BÀI TẬP
+1. Phân tích các câu lệnh đã cho
+1. Check IP: ip a
+	Lệnh ip a (hoặc ip addr) là một lệnh cơ bản trong Linux để hiển thị địa chỉ IP và thông tin mạng của tất cả các giao diện mạng trên hệ thống.
+		ip: Là công cụ quản lý các đối tượng mạng trong Linux. Nó thay thế cho các công cụ cũ hơn như ifconfig.
+		a (hoặc addr): Viết tắt của address, yêu cầu hiển thị thông tin địa chỉ.
+	Trong bài tập này, lệnh này được dùng để kiểm tra xem máy Kali-Linux và Metasploitable2 đã nhận IP trong dải 192.168.164.0/24 hay chưa, xác nhận chúng đã kết nối thành công vào cùng một mạng ảo do VMware tạo ra.
+
+2. Check connect: ping 192.168.164.129
+	Lệnh ping gửi các gói tin ICMP (Internet Control Message Protocol) đến một địa chỉ IP cụ thể để kiểm tra kết nối mạng.
+		ping: Tên lệnh.
+		192.168.164.129: Địa chỉ IP của máy Metasploitable2, là mục tiêu kiểm tra.
+	Khi bạn ping thành công, bạn sẽ thấy các dòng "64 bytes from..." hiện ra, xác nhận rằng máy Kali có thể kết nối tới máy Metasploitable2.
+		Lệnh ping -c 3 192.168.164.129
+		-c 3: Tham số này chỉ định số lượng gói tin ICMP để gửi. Ở đây là 3 gói.
+	Mục đích: Giới hạn số lượng gói tin gửi đi thay vì gửi liên tục vô hạn, giúp kiểm tra kết nối nhanh chóng và hiệu quả hơn.
+
+3. Check nmap: nmap -v
+	Lệnh này dùng để kiểm tra phiên bản của công cụ Nmap (Network Mapper).
+		nmap: Tên công cụ.
+		-v: Viết tắt của verbose, chế độ chi tiết.
+	Khi chạy mà không có mục tiêu, Nmap sẽ hiển thị thông tin phiên bản và các tùy chọn cơ bản, xác nhận rằng công cụ đã được cài đặt và sẵn sàng sử dụng.
+
+4. How many hosts in network system: nmap -sn 192.168.164.128/24
+	Lệnh này thực hiện quét toàn bộ dải mạng để tìm các máy chủ đang hoạt động.
+		nmap: Công cụ quét mạng.
+		-sn: Viết tắt của scan-no-port-scan, hay còn gọi là Ping Scan. Lệnh này chỉ gửi gói tin ICMP để xác định xem các máy chủ có đang bật hay không, chứ không quét các cổng dịch vụ.
+		192.168.164.128/24: Dải mạng cần quét. /24 là ký hiệu CIDR (Classless Inter-Domain Routing), chỉ ra rằng 24 bit đầu tiên của địa chỉ IP là phần mạng, tương đương với subnet mask 255.255.255.0. Lệnh này sẽ quét toàn bộ 256 địa chỉ từ 192.168.164.0 đến 192.168.164.255.
+	Kết quả trả về cho thấy có 5 máy đang hoạt động, bao gồm:
+		192.168.164.1: Laptop Windows thật (Host)
+		192.168.164.2: Card mạng ảo VMware NAT
+		192.168.164.129: Metasploitable2
+		192.168.164.254: DHCP Server của VMware
+		192.168.164.128: Kali-Linux
+
+5. Which operator system each port is using?: nmap -O [IP]
+	Lệnh này dùng để phát hiện hệ điều hành của một máy chủ.
+	nmap: Công cụ quét.
+		-O: Viết tắt của OS Detection, bật chế độ dò tìm hệ điều hành. Nmap sẽ gửi các gói tin đặc biệt và phân tích phản hồi để đưa ra dự đoán về hệ điều hành đang chạy trên máy chủ.
+		[IP]: Địa chỉ IP của máy chủ cần quét.
+	Kết quả quét cho thấy Nmap có thể xác định tương đối chính xác hệ điều hành của các máy, chẳng hạn như Windows 10/11, VMware Player và Linux 2.6.X.
+6. Which port and service are host using?: nmap -p- 192.168.164.129
+	Lệnh này thực hiện quét tất cả các cổng trên máy chủ mục tiêu.
+		nmap: Công cụ quét.
+		-p-: Quét toàn bộ 65535 cổng TCP (từ 1 đến 65535). Đây là một quá trình quét rất tốn thời gian.
+		192.168.164.129: Địa chỉ IP của máy Metasploitable2.
+	Kết quả cho thấy danh sách chi tiết các cổng đang mở và dịch vụ tương ứng trên máy Metasploitable2. Điều này rất quan trọng vì nó cung cấp "bản đồ" các dịch vụ đang chạy mà kẻ tấn công có thể khai thác.
+7. Scan Port: nmap -p 1-550 192.168.164.129
+	Lệnh này quét một dải cổng cụ thể, thay vì quét toàn bộ 65535 cổng.
+	-	p 1-550: Chỉ định quét các cổng từ 1 đến 550.
+	Mục đích: Giảm thời gian quét, tập trung vào các cổng phổ biến.
+8. Check Port Version: nmap -p 80 -sV 192.168.164.129
+	Lệnh này không chỉ quét cổng mà còn cố gắng xác định phiên bản chính xác của dịch vụ đang chạy trên cổng đó.
+	nmap: Công cụ quét.
+		-p 80: Quét cụ thể cổng 80.
+		-sV: Viết tắt của Service Version detection. Nmap sẽ gửi các gói tin đặc biệt để xác định phiên bản của dịch vụ.
+	Kết quả cho thấy dịch vụ trên cổng 80 là Apache httpd 2.2.8. Đây là thông tin cực kỳ giá trị, vì các phiên bản cũ thường có nhiều lỗ hổng đã được biết đến, là mục tiêu tiềm năng để khai thác.
+2. Các lệnh Nmap khác có thể áp dụng
+	Dưới đây là một số lệnh Nmap hữu ích khác trong tình huống này, mỗi lệnh đều có mục đích cụ thể:
+	Quét TCP SYN (Stealth Scan):
+		nmap -sS 192.168.164.129
+		-sS: Gửi gói tin SYN và chờ phản hồi SYN/ACK. Nếu nhận được, nó sẽ gửi gói RST để đóng kết nối, tránh để lại dấu vết trong log của máy chủ. Đây là kỹ thuật quét phổ biến nhất của Nmap.
+	Quét UDP
+		nmap -sU 192.168.164.129
+		-sU: Quét các cổng UDP. Nhiều dịch vụ quan trọng như DNS (cổng 53) hay SNMP (cổng 161) hoạt động trên giao thức UDP, và việc quét TCP sẽ bỏ sót chúng.
+	Quét kết hợp dịch vụ và phiên bản, và phát hiện OS:
+		nmap -A 192.168.164.129
+		-A: Aggressive Scan, là sự kết hợp của nhiều tùy chọn quét nâng cao:
+		-sV (quét phiên bản dịch vụ).
+		-O (phát hiện hệ điều hành).
+		Các tập lệnh NSE mặc định (-sC).
+		Lệnh này cung cấp một lượng thông tin khổng lồ nhưng cũng dễ bị phát hiện.
+	Sử dụng Scripts (Tập lệnh):
+		nmap -sC 192.168.164.129
+		-sC: Thực thi các script mặc định (default scripts). Nmap có một thư viện lớn các script (Nmap Scripting Engine - NSE) để tự động hóa các tác vụ phức tạp như phát hiện lỗ hổng, kiểm tra cấu hình yếu, hoặc brute-force mật khẩu.
+		Quét toàn diện cho Metasploitable2 (mục tiêu lý tưởng):
+		nmap -sS -p- -sV -O --script=vuln 192.168.164.129
+	--script=vuln: Chạy các script chuyên để phát hiện các lỗ hổng đã được biết đến. Đây là bước tiếp theo sau khi đã có thông tin về phiên bản dịch vụ. Nó giúp xác định ngay lập tức các lỗ hổng có thể khai thác.
+		Đây là một lệnh mạnh mẽ, kết hợp nhiều bước do thám và kiểm tra lỗ hổng thành một, lý tưởng cho mục tiêu Metasploitable2 vì nó được thiết kế với nhiều lỗ hổng sẵn có.
+		Lưu kết quả ra file:
+		nmap -sV -O 192.168.164.129 -oN nmap_scan.txt
+		-oN nmap_scan.txt: Lưu kết quả vào file nmap_scan.txt với định dạng dễ đọc. Điều này rất hữu ích để lưu lại thông tin đã thu thập được để phân tích sau này.
+	Tóm tắt các bước tiếp theo
+	Sau khi có thông tin về phiên bản của các dịch vụ (ví dụ: Apache httpd 2.2.8), bước tiếp theo là tìm kiếm các lỗ hổng đã được công bố cho phiên bản đó trên các cơ sở dữ liệu như CVE (Common Vulnerabilities and Exposures).
+	Tìm kiếm lỗ hổng: Dùng công cụ như SearchSploit (đã có sẵn trong Kali-Linux) để tìm kiếm lỗ hổng của Apache 2.2.8.
+	searchsploit apache 2.2.8
+	Sử dụng Metasploit Framework: Sau khi tìm thấy lỗ hổng, sử dụng Metasploit để tìm các module (exploit) đã được tạo sẵn để khai thác lỗ hổng đó.
+	msfconsole
+	search apache 2.2.8
+	Khai thác và chiếm quyền: Lựa chọn module phù hợp, thiết lập các tùy chọn (như RHOSTS là địa chỉ IP của Metasploitable2) và chạy (exploit) để xâm nhập và chiếm quyền điều khiển máy chủ mục tiêu.
